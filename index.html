@@ -1,58 +1,64 @@
 <!doctype html>
-<html lang="ja">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="ai-material-mode" content="explore" />
-    <title>バルーンエスケープ</title>
-    <script type="module" crossorigin src="./assets/index-BzqFVhYS.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BaGfpy9s.css">
+    <meta name="theme-color" content="#0b101c" />
+    <title>벌룬 이스케이프</title>
+    <script type="module" crossorigin src="./assets/index-ejxByxXa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BOr05kh7.css">
   </head>
   <body>
     <div id="shell" class="shell">
       <div id="app" class="app">
         <header class="topbar">
           <nav class="tabs" role="tablist">
-            <button class="tab on" data-tab="play" role="tab">プレイ</button>
-            <button class="tab" data-tab="sim" role="tab">試算</button>
+            <button class="tab on" data-tab="play" role="tab">플레이</button>
+            <button class="tab" data-tab="sim" role="tab">시산</button>
           </nav>
           <div class="tools">
-            <div class="seg play-only" aria-label="表現">
-              <button data-render="real" class="on">リアル</button>
-              <button data-render="pixel">ドット</button>
+            <div class="seg play-only" aria-label="표현">
+              <button data-render="real" class="on">리얼</button>
+              <button data-render="pixel">도트</button>
             </div>
-            <div class="seg" aria-label="表示枠">
+            <div class="seg vp-seg" id="vp-seg" aria-label="화면">
               <button data-viewport="wide" class="on">PC</button>
-              <button data-viewport="mobile">スマホ縦</button>
+              <button data-viewport="mobile">모바일</button>
             </div>
           </div>
           <div class="tools-right">
-            <button id="btn-story" class="tog play-only">物語</button>
-            <button id="btn-sound" class="tog on" aria-pressed="true">音</button>
-            <button id="btn-struct" class="tog play-only" aria-pressed="false">構造</button>
+            <button id="btn-story" class="tog play-only">스토리</button>
+            <button id="btn-sound" class="tog on" aria-pressed="true">음</button>
+            <button id="btn-struct" class="tog play-only" aria-pressed="false">구조</button>
           </div>
         </header>
 
         <main class="views">
           <section id="view-play" class="view view-play">
-            <aside class="board" id="board" hidden>
+            <aside class="board" id="board" hidden role="dialog" aria-labelledby="board-count">
               <div class="board-head">
-                <div class="board-count" id="board-count">搭乗 0人</div>
-                <div class="board-total" id="board-total">合計 0</div>
+                <div class="board-count" id="board-count">탑승 0명</div>
+                <div class="board-total" id="board-total">총합 0</div>
+                <button class="sheet-close" id="sheet-close" aria-label="닫기">×</button>
               </div>
               <div class="board-rows" id="board-rows"></div>
             </aside>
+            <div class="sheet-back" id="sheet-back" hidden></div>
 
             <div class="play-main">
               <div class="stage-wrap" id="stage-wrap">
                 <div id="stage" class="stage"></div>
                 <div class="hud" id="hud">
-                  <div class="pill" id="riders">搭乗 0人</div>
+                  <button class="pill riders" id="riders" aria-haspopup="dialog" aria-expanded="false">
+                    <span id="riders-text">탑승 0명</span><i class="caret" aria-hidden="true">▾</i>
+                  </button>
                   <div class="mult" id="mult">
                     <div class="mult-val" id="mult-val">1.00x</div>
                     <div class="mult-sub" id="mult-sub"></div>
                   </div>
                 </div>
+                <div class="ticker" id="ticker" aria-live="polite"></div>
                 <div class="result" id="result" hidden>
                   <div class="result-tier" id="result-tier">BIG</div>
                   <div class="result-mult" id="result-mult">1.84x</div>
@@ -66,7 +72,7 @@
                       <div class="over-kicker" id="over-kicker">GAME OVER</div>
                       <div class="over-head">
                         <span class="over-title" id="over-title">GAME OVER</span>
-                        <span class="over-tag" id="over-tag">破裂</span>
+                        <span class="over-tag" id="over-tag">폭발</span>
                       </div>
                       <div class="over-mult" id="over-mult">2.46x</div>
                       <div class="over-result" id="over-result"></div>
@@ -80,46 +86,46 @@
                 <div class="bet">
                   <div class="wallet" id="wallet">50,000</div>
                   <div class="stepper">
-                    <button class="key key-blue key-sq" id="bet-down" aria-label="ベットを下げる">−</button>
+                    <button class="key key-blue key-sq" id="bet-down" aria-label="베팅 내리기">−</button>
                     <div class="bet-val" id="bet-val">5,000</div>
-                    <button class="key key-blue key-sq" id="bet-up" aria-label="ベットを上げる">＋</button>
+                    <button class="key key-blue key-sq" id="bet-up" aria-label="베팅 올리기">＋</button>
                   </div>
                 </div>
                 <button id="btn-main" class="key main-btn">
                   <span class="main-label" id="main-label">GO!</span>
                   <span class="main-sub" id="main-sub">5,000</span>
                 </button>
-                <button id="btn-auto" class="key key-slate auto-btn" aria-label="オート脱出">
-                  <span>オート</span>
+                <button id="btn-auto" class="key key-slate auto-btn" aria-label="자동 탈출">
+                  <span>자동</span>
                   <b id="auto-val">OFF</b>
                 </button>
-                <button id="btn-gear" class="key key-slate key-sq gear-btn" aria-label="設定" aria-expanded="false">⚙</button>
+                <button id="btn-gear" class="key key-slate key-sq gear-btn" aria-label="설정" aria-expanded="false">⚙</button>
 
                 <div class="pop" id="settings" hidden>
-                  <button class="key key-slate pop-watch" id="btn-watch">観戦スタート</button>
+                  <button class="key key-slate pop-watch" id="btn-watch">관전 시작</button>
                   <label class="pop-row">
-                    <span>自動進行</span>
+                    <span>자동 진행</span>
                     <button id="btn-autoplay" class="switch" role="switch" aria-checked="false"><i></i></button>
                   </label>
                   <div class="pop-row">
-                    <span>他の人</span>
+                    <span>다른 유저</span>
                     <div class="seg seg-sm" id="ghost-mode">
-                      <button data-ghost="map" class="on">空間マップ</button>
-                      <button data-ghost="minimal">最小</button>
+                      <button data-ghost="map" class="on">공간 맵</button>
+                      <button data-ghost="minimal">최소</button>
                       <button data-ghost="off">OFF</button>
                     </div>
                   </div>
                   <div class="pop-row">
-                    <span>人数</span>
-                    <input type="range" id="ghost-count" min="0" max="60" step="1" value="24" aria-label="同時搭乗人数" />
-                    <output id="ghost-count-val">24人</output>
+                    <span>인원</span>
+                    <input type="range" id="ghost-count" min="0" max="60" step="1" value="24" aria-label="동시 탑승 인원" />
+                    <output id="ghost-count-val">24명</output>
                   </div>
                   <div class="pop-row">
-                    <span>風船</span>
-                    <div class="seg seg-sm" id="balloon-mode" aria-label="風船の種類">
-                      <button data-balloon="auto" class="on">自動</button>
-                      <button data-balloon="normal">通常</button>
-                      <button data-balloon="gold">★ 金</button>
+                    <span>풍선</span>
+                    <div class="seg seg-sm" id="balloon-mode" aria-label="풍선 종류">
+                      <button data-balloon="auto" class="on">자동</button>
+                      <button data-balloon="normal">일반</button>
+                      <button data-balloon="gold">★ 골드</button>
                     </div>
                   </div>
                 </div>
@@ -128,18 +134,18 @@
 
             <aside class="struct" id="struct" hidden>
               <div class="struct-head">
-                <span>構造</span>
-                <button class="mini-btn" id="btn-struct-close" aria-label="閉じる">×</button>
+                <span>구조</span>
+                <button class="mini-btn" id="btn-struct-close" aria-label="닫기">×</button>
               </div>
-              <div class="seg" aria-label="物理">
-                <button data-physics="faithful">物理忠実</button>
-                <button data-physics="exaggerated" class="on">演出誇張</button>
+              <div class="seg" aria-label="물리">
+                <button data-physics="faithful">물리 충실</button>
+                <button data-physics="exaggerated" class="on">연출 과장</button>
               </div>
               <canvas id="cutaway"></canvas>
               <div class="exag" id="exag">
                 <div class="exag-head">
-                  <span>意図的な嘘</span>
-                  <button class="mini-btn" id="btn-exag-reset">推奨値</button>
+                  <span>의도된 과장</span>
+                  <button class="mini-btn" id="btn-exag-reset">추천값</button>
                 </div>
                 <div id="exag-rows"></div>
               </div>
@@ -151,7 +157,7 @@
         </main>
 
         <div class="story" id="story" hidden>
-          <button class="story-skip" id="story-skip">スキップ</button>
+          <button class="story-skip" id="story-skip">건너뛰기</button>
           <div class="story-stage">
             <div class="story-frame"><img id="story-img" alt="" /></div>
             <div class="story-text" id="story-text"></div>
